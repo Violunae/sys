@@ -1,0 +1,10 @@
+head -n 1 iris.csv
+tail -n+2 iris.csv
+sed "s/\"Setosa\"/1/g" iris.csv | sed "s/\"Versicolor\"/2/g" | sed "s/\"Virginica\"/3/g"
+sort iris.csv | uniq | tr -d "\""
+awk -F',' 'NR>1 {sum=0; for(i=1;i<=4;i++) sum+=$i; print sum}' iris.csv
+awk -F',' 'NR>1 {avg += $2} END {avg /= NR-1; print avg}' iris.csv
+awk -F',' 'BEGIN {maxv=-1; maxl=""} NR>1 {if($4>maxv){maxv=$4; maxl=$0}} END {print maxl}' iris.csv
+awk -F',' 'NR>1 && $1>7 {print $5}' iris.csv
+awk -F',' '{if (NR==1) print $0; else printf "%d\t%d\t%d\t%d\t%s\n", $1, $2, $3, $4, $5}' iris.csv | tee iris_tab.txt
+(head -n 1 iris.csv && tail -n +2 iris.csv | shuf) | tee iris_shuffled.csv

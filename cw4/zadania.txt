@@ -1,0 +1,14 @@
+1.
+echo "tekst" > plik.txt
+echo "tekst" >> plik.txt
+2.
+Alt + 3
+3.
+Alt + {
+Alt + }
+4.
+~/.nanorc
+set tabstospaces
+5.
+~/.vimrc
+set expandtab
